@@ -1,59 +1,51 @@
-/*
-*
-* @author mathis l.
-* @date 02.12.2025
-* @title HeizungProjekt Computer Science TGYM
-*
-*/
-
-public class Heizung{
-
-    public int min, max, temperatur, schrittweite;
-
-    public Heizung(){
-        min = 5;
+public class Heizung {
+    public int max, min, temperatur, schrittweite; // PARAMETER
+    
+    public Heizung() { // KONSTRUKTOR
         max = 30;
+        min = 5;
         temperatur = 15;
         schrittweite = 5;
     }
-
-    public Heizung(int min, int max, int temperatur, int schrittweite){
-        min = min;
+    
+    public Heizung (int max, int min, int temperatur, int schrittweite){ // KONSTRUKTOR 2
         max = max;
+        min = min;
         temperatur = temperatur;
         schrittweite = schrittweite;
     }
-
-    public int getTemperatur(){
+    
+    public int gibTemperatur(){ // PROZEDUR
         return temperatur;
     }
-
-    public int getSchrittweite(){
+    
+    public int gibSchrittweite(){ // PROZEDUR
         return schrittweite;
     }
-
-    public void heat(){
+    
+    public void waermer(){ // METHODE
         if (temperatur < max){
             temperatur += schrittweite;
-        } else{
-            System.out.println("Max. temperature reached!");
+        } else {
+            System.out.println("Maximale Temperatur wurde erreicht!");
         }
     }
-
-    public void cool(){
+    
+    public void kuehler(){ // METHODE
         if (temperatur > min){
             temperatur -= schrittweite;
-        } else{
-            System.out.println("Min. temperature reached!");
+        } else {
+            System.out.println("Minimum Temperatur wurde errreicht!");
         }
     }
-
-    public void setSchrittweite(int newSchrittweite){
-        if (schrittweite <= 1){
+    
+    public void setzeSchrittweite(int neueSchrittweite){ // METHODE
+        if (neueSchrittweite <= 1) {
             schrittweite = 1;
-            System.out.println("Step size must be <= 1");
-        } else{
-            schrittweite = newSchrittweite;
+            System.out.println("Schrittweite muss <=1 sein!");
+            System.out.println("Sie wurde automatisch auf 1 gesetzt.");
+        } else {
+            schrittweite = neueSchrittweite;
         }
     }
 }
